@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-const files=['index.html','style.css','app.js','tour.js','qr.js','sw.js','data.json'];
+const files=['index.html','style.css','app.js','tour.js','campus-orbit.js','qr.js','sw.js','data.json'];
 const bundle={};
 for(const f of files) bundle[f]=fs.readFileSync('src/'+f,'utf8');
 const photos={};

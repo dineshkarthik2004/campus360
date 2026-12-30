@@ -59,7 +59,7 @@ assert.equal(tourWrap(-1),12);assert.equal(tourWrap(13),0);
 const tourResponse=await worker.fetch(new Request('https://test.site/tour.js'),{DB});
 assert.equal(tourResponse.status,200);assert.ok((await tourResponse.text()).includes('loadPanoramaFile'));
 const tourPage=await (await worker.fetch(new Request('https://test.site/'),{DB})).text();
-for(const tag of ['id="tour"','id="orbitStage"','id="panoCanvas"','id="panoUpload"','src="/tour.js"'])assert.ok(tourPage.includes(tag),tag);
+for(const tag of ['id="tour"','id="orbitStage"','id="panoCanvas"','id="panoUpload"','src="/tour.js?v=7"'])assert.ok(tourPage.includes(tag),tag);
 assert.ok((await (await worker.fetch(new Request('https://test.site/sw.js'),{DB})).text()).includes('/tour.js'));
 console.log('Passed: verified photo registry, tour asset, panorama controls, photo orbit and offline code cache.');
 
@@ -105,3 +105,27 @@ tourEl('orbitStage').onpointermove({clientX:100});tourEl('orbitStage').onpointer
 assert.equal(tourEl('orbitMainImage').src,'/photos/main.webp');
 `,orbitContext);
 console.log('Passed: all 13 locally hosted WebP photos, default visible photo, next/previous wrapping, landmark selection, zoom and drag actions.');
+
+// A real full-circle model projection independent of WebGL; test every heading and tilt.
+const modelContext={assert,seed};vm.createContext(modelContext);
+vm.runInContext(fs.readFileSync('src/campus-orbit.js','utf8')+`
+assert.equal(campusModelAngle(360),0);assert.equal(campusModelAngle(-30),330);
+const p=campusWorld(580,397),a=campusCamera(0,53,1,500,260)(p),b=campusCamera(180,53,1,500,260)(p),end=campusCamera(360,53,1,500,260)(p);
+assert.ok(Math.abs(a[0]+b[0]-1000)<1e-6);
+assert.ok(Math.abs(a[0]-end[0])<1e-6&&Math.abs(a[1]-end[1])<1e-6);
+assert.equal(Object.keys(CAMPUS_SHAPES).length,12);
+for(const l of seed.locations.filter(l=>l.mapped)){assert.ok(CAMPUS_SHAPES[l.id]);for(let angle=0;angle<360;angle+=15){for(let tilt of [27,53,90])assert.ok(campusCamera(angle,tilt,.7,400,300)(campusWorld(l.x,l.y)).every(Number.isFinite));}}
+let faces=[];orbitBox(faces,campusCamera(0,53,1,500,260),0,0,100,60,30,{windows:true});assert.ok(faces.some(f=>f.wall&&f.ps[0][1]===30));assert.ok(faces.some(f=>f.roof));
+`,modelContext);
+const modelResponse=await worker.fetch(new Request('https://test.site/campus-orbit.js'),{DB});
+assert.equal(modelResponse.status,200);assert.ok((await modelResponse.text()).includes('drawCampusOrbit'));
+for(const id of ['campusOrbit','campusOrbitCanvas','campus3DMode','campusOrbitLeft','campusOrbitRight','campusOrbitLocation','campusOrbitFull','campusOrbitSpin'])assert.ok(tourPage.includes('id="'+id+'"'));
+assert.ok((await (await worker.fetch(new Request('https://test.site/sw.js'),{DB})).text()).includes('/campus-orbit.js'));
+console.log('Passed: full-circle rotation, all 12 landmark positions, camera tilt, 3D faces, UI controls, and offline model asset.');
+
+// Classic deferred scripts share one browser global lexical scope.
+const integrated={document:context.document,window:{addEventListener(){}},console,seed,assert,structuredClone,Image:class{set src(v){this.url=v}}};vm.createContext(integrated);
+vm.runInContext(fs.readFileSync('src/tour.js','utf8'),integrated);
+vm.runInContext(fs.readFileSync('src/campus-orbit.js','utf8'),integrated);
+vm.runInContext(fs.readFileSync('src/app.js','utf8').replace(/load\(\);\s*$/,''),integrated);
+console.log('Passed: shared browser global scope for both tour engines.');

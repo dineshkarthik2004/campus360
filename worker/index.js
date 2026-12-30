@@ -41,7 +41,7 @@ export default { async fetch(request,env) {
   const bytes=Uint8Array.from(atob(PHOTO_ASSETS[path]),c=>c.charCodeAt(0));
   return new Response(bytes,{headers:{'content-type':'image/webp','cache-control':'public,max-age=86400','x-content-type-options':'nosniff'}});
  }
- const files={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/tour.js':'tour.js','/qr.js':'qr.js','/sw.js':'sw.js','/data.json':'data.json'};
+ const files={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/tour.js':'tour.js','/campus-orbit.js':'campus-orbit.js','/qr.js':'qr.js','/sw.js':'sw.js','/data.json':'data.json'};
  const file=files[path];if(!file)return new Response('Not found',{status:404});
  const type=file.endsWith('.html')?'text/html':file.endsWith('.css')?'text/css':file.endsWith('.json')?'application/json':'text/javascript';
  return new Response(ASSETS[file],{headers:{'content-type':type+'; charset=utf-8','cache-control':'no-cache','x-content-type-options':'nosniff','referrer-policy':'same-origin'}});
