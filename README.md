@@ -9,11 +9,11 @@ An accessible campus navigation and location-assistance website for Vignan’s I
 - Search campus buildings, landmarks, facilities and administrator-entered classrooms.
 - Interactive official aerial map, Google Maps external directions, indicative walking-path routing and step-free route verification.
 - 21 initial locations, 12 published aerial landmarks, nearby places, QR location links.
-- Official campus photographs, rotatable virtual photo gallery, and a WebGL equirectangular 360° panorama viewer.
+- 13 real and locally hosted official campus photographs: all 12 published aerial landmarks plus the campus overview. A responsive, rotatable 360° photo tour with landmark thumbnails, zoom, fullscreen, autoplay, an immersive WebGL photo exhibition, and a 2:1 panorama viewer.
 - Visitor guide, offline code/data cache, and an administrator interface backed by Cloudflare D1.
 - Public read access and owner-only database updates.
 
-The map is grounded in VIIT’s official campus explorer and public accessibility report. Internal paths are indicative, not surveyed; the photo gallery is not a continuous photographic panorama. The actual photo-sphere viewer can load a genuine 2:1 panorama locally. No verified indoor floor plans or full campus photo spheres are included. Campus photographs are linked to their official published sources.
+The map is grounded in VIIT’s official campus explorer and public accessibility report. Internal paths are indicative, not surveyed; the photo gallery is not a continuous photographic panorama. The actual photo-sphere viewer can load a genuine 2:1 panorama locally. No verified indoor floor plans or full campus photo spheres are included. Campus photographs are optimized WebP copies of official images with the original source links retained. The rotatable gallery and immersive exhibition show separate photographs; a genuine continuous campus panorama still needs an authorized 360° camera capture.
 
 ## Build and test
 

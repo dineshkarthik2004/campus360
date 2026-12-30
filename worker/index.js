@@ -37,6 +37,10 @@ export default { async fetch(request,env) {
   return json({error:'Method not allowed'},405)
  }
  if(path==='/api/session') return json({authenticated:isAdmin(request,env),signedIn:Boolean(request.headers.get('oai-authenticated-user-id'))})
+ if(Object.hasOwn(PHOTO_ASSETS,path)){
+  const bytes=Uint8Array.from(atob(PHOTO_ASSETS[path]),c=>c.charCodeAt(0));
+  return new Response(bytes,{headers:{'content-type':'image/webp','cache-control':'public,max-age=86400','x-content-type-options':'nosniff'}});
+ }
  const files={'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js','/tour.js':'tour.js','/qr.js':'qr.js','/sw.js':'sw.js','/data.json':'data.json'};
  const file=files[path];if(!file)return new Response('Not found',{status:404});
  const type=file.endsWith('.html')?'text/html':file.endsWith('.css')?'text/css':file.endsWith('.json')?'application/json':'text/javascript';

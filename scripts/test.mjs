@@ -45,12 +45,16 @@ const qcontext={window:{}};vm.createContext(qcontext);vm.runInContext(fs.readFil
 console.log('Passed: 12 published aerial landmarks, protected database update, indicative routing, verified step-free path behavior, directory geotags, Google directions URLs, search, closures, and QR generation.');
 
 const photoContext={assert,seed};vm.createContext(photoContext);vm.runInContext(fs.readFileSync('src/tour.js','utf8')+`
-assert.equal(TOUR_PHOTOS.length,11);
-assert.equal(new Set(TOUR_PHOTOS.map(p=>p.id)).size,11);
+assert.equal(TOUR_PHOTOS.length,13);
+assert.equal(new Set(TOUR_PHOTOS.map(p=>p.id)).size,13);
 assert.ok(TOUR_PHOTOS.every(p=>p.url.startsWith('https://blogger.googleusercontent.com/')&&(p.id==='aerial'||seed.locations.some(l=>l.id===p.id))));
 assert.equal(photoFor('pg'),undefined);
 assert.equal(photoFor('gate').title,'Main Entrance');
-assert.equal(tourWrap(-1),10);assert.equal(tourWrap(11),0);
+assert.ok(photoFor('main')&&photoFor('hostel'));
+assert.ok(TOUR_PHOTOS.every(p=>p.src==='/photos/'+p.id+'.webp'));
+assert.equal(orbitSelection(360).idx,0);assert.equal(orbitSelection(-360/13).idx,12);
+assert.equal(orbitSelection(720+360/13).idx,1);
+assert.equal(tourWrap(-1),12);assert.equal(tourWrap(13),0);
 `,photoContext);
 const tourResponse=await worker.fetch(new Request('https://test.site/tour.js'),{DB});
 assert.equal(tourResponse.status,200);assert.ok((await tourResponse.text()).includes('loadPanoramaFile'));
@@ -58,3 +62,46 @@ const tourPage=await (await worker.fetch(new Request('https://test.site/'),{DB})
 for(const tag of ['id="tour"','id="orbitStage"','id="panoCanvas"','id="panoUpload"','src="/tour.js"'])assert.ok(tourPage.includes(tag),tag);
 assert.ok((await (await worker.fetch(new Request('https://test.site/sw.js'),{DB})).text()).includes('/tour.js'));
 console.log('Passed: verified photo registry, tour asset, panorama controls, photo orbit and offline code cache.');
+
+// Validate the actual binary response for all 13 real photographs, not merely source links.
+const photos=fs.readdirSync('src/photos').filter(x=>x.endsWith('.webp'));
+assert.equal(photos.length,13);
+for(const filename of photos){
+ const response=await worker.fetch(new Request('https://test.site/photos/'+filename),env);
+ assert.equal(response.status,200);
+ assert.equal(response.headers.get('content-type'),'image/webp');
+ const bytes=Buffer.from(await response.arrayBuffer());
+ assert.equal(bytes.slice(0,4).toString(),'RIFF');
+ assert.equal(bytes.slice(8,12).toString(),'WEBP');
+ assert.deepEqual(bytes,fs.readFileSync('src/photos/'+filename));
+}
+assert.ok(tourPage.includes('id="orbitMainImage" src="/photos/gate.webp"'));
+assert.ok(tourPage.includes('id="orbitRail"'));
+const nodes=new Map();
+function el(id=''){
+ const e={id,hidden:false,children:[],style:{},dataset:{},attributes:{},classList:{add(){},remove(){},toggle(){}},clientWidth:150,offsetLeft:0,
+  append(...items){for(const item of items){item.parentElement=this;this.children.push(item)}},setAttribute(k,v){this.attributes[k]=v},getAttribute(k){return k==='src'?this.src:this.attributes[k]},scrollIntoView(){},scrollTo(){},setPointerCapture(){},src:'',textContent:''};
+ return e;
+}
+function element(id){if(!nodes.has(id))nodes.set(id,el(id));return nodes.get(id)}
+const mockDocument={getElementById:element,createElement:()=>el(),querySelectorAll:()=>element('orbitRail').children};
+element('orbitScene').append(element('orbitMainImage'));
+const orbitContext={document:mockDocument,assert,clearInterval(){},setInterval(){return 1}};
+vm.createContext(orbitContext);
+vm.runInContext(fs.readFileSync('src/tour.js','utf8')+`
+initOrbit();
+assert.equal(tourEl('orbitMainImage').src,'/photos/gate.webp');
+assert.equal(tourEl('orbitName').textContent,'Main Entrance');
+assert.equal(tourEl('orbitRail').children.length,13);
+tourEl('orbitNext').onclick();assert.equal(tourEl('orbitMainImage').src,'/photos/main.webp');
+tourEl('orbitNext').onclick();assert.equal(tourEl('orbitMainImage').src,'/photos/dharithri.webp');
+tourEl('orbitRail').children[12].onclick();assert.equal(tourEl('orbitMainImage').src,'/photos/aerial.webp');
+tourEl('orbitNext').onclick();assert.equal(tourEl('orbitMainImage').src,'/photos/gate.webp');
+tourEl('orbitPrev').onclick();assert.equal(tourEl('orbitMainImage').src,'/photos/aerial.webp');
+tourEl('orbitZoomIn').onclick();assert.equal(tourEl('orbitMainImage').style.transform,'scale(1.25)');
+tourEl('orbitReset').onclick();assert.equal(tourEl('orbitMainImage').src,'/photos/gate.webp');
+tourEl('orbitStage').onpointerdown({target:{closest:()=>null},clientX:200,pointerId:1});
+tourEl('orbitStage').onpointermove({clientX:100});tourEl('orbitStage').onpointerup();
+assert.equal(tourEl('orbitMainImage').src,'/photos/main.webp');
+`,orbitContext);
+console.log('Passed: all 13 locally hosted WebP photos, default visible photo, next/previous wrapping, landmark selection, zoom and drag actions.');
