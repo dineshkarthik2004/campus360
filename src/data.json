@@ -1,0 +1,564 @@
+{
+  "campusName": "VIIT · Duvvada, Visakhapatnam",
+  "locations": [
+    {
+      "id": "gate",
+      "name": "Main Entrance",
+      "short": "Main Entrance",
+      "category": "Access",
+      "x": 456,
+      "y": 590,
+      "w": 100,
+      "h": 50,
+      "node": "GATE",
+      "description": "Campus entrance shown on the institute's aerial map. The Google Maps listing reports a wheelchair-accessible entrance; check the actual approach with staff.",
+      "hours": "Confirm with campus staff",
+      "accessible": true,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "dharithri",
+      "name": "Dharithri Block",
+      "short": "Dharithri Block",
+      "category": "Academic",
+      "x": 337,
+      "y": 352,
+      "w": 100,
+      "h": 50,
+      "node": "DHAR",
+      "description": "Academic block identified by the institute's official aerial map. Teaching spaces are located here; room numbers and floor assignments require confirmation.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "main",
+      "name": "VIIT Main Block",
+      "short": "VIIT Main Block",
+      "category": "Academic",
+      "x": 580,
+      "y": 397,
+      "w": 100,
+      "h": 50,
+      "node": "MAIN",
+      "description": "Primary academic building identified on the official campus map. Ask the reception or help desk for room-level directions.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "ground",
+      "name": "VIIT Ground",
+      "short": "VIIT Ground",
+      "category": "Facility",
+      "x": 333,
+      "y": 406,
+      "w": 100,
+      "h": 50,
+      "node": "GROUND",
+      "description": "Open ground identified on the institute's campus map. Event access and ground conditions vary.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "hostel",
+      "name": "Ladies Hostel",
+      "short": "Ladies Hostel",
+      "category": "Facility",
+      "x": 509,
+      "y": 351,
+      "w": 100,
+      "h": 50,
+      "node": "HOSTEL",
+      "description": "Officially listed residential landmark. Access is restricted to authorized residents and visitors; no private rooms or internal access details are shown.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "solar",
+      "name": "Vignan's Solar Park",
+      "short": "Solar Park",
+      "category": "Facility",
+      "x": 661,
+      "y": 379,
+      "w": 100,
+      "h": 50,
+      "node": "SOLAR",
+      "description": "Solar installation identified on the official campus map. Observe from permitted public areas; access is subject to campus rules.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "ground2",
+      "name": "Ground 2",
+      "short": "Ground 2",
+      "category": "Facility",
+      "x": 686,
+      "y": 480,
+      "w": 100,
+      "h": 50,
+      "node": "G2",
+      "description": "Campus ground labelled Ground 2 by the institute. Confirm pedestrian access and event schedules.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "ground3",
+      "name": "Ground 3",
+      "short": "Ground 3",
+      "category": "Facility",
+      "x": 795,
+      "y": 418,
+      "w": 100,
+      "h": 50,
+      "node": "G3",
+      "description": "Campus ground labelled Ground 3 by the institute. Confirm pedestrian access and event schedules.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "ground4",
+      "name": "Ground 4",
+      "short": "Ground 4",
+      "category": "Facility",
+      "x": 505,
+      "y": 518,
+      "w": 100,
+      "h": 50,
+      "node": "G4",
+      "description": "Campus ground labelled Ground 4 by the institute. Confirm pedestrian access and event schedules.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "temple",
+      "name": "Temple",
+      "short": "Temple",
+      "category": "Facility",
+      "x": 95,
+      "y": 523,
+      "w": 100,
+      "h": 50,
+      "node": "TEMPLE",
+      "description": "Campus temple shown on the official aerial map. Confirm public access on arrival.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "parking",
+      "name": "Parking Area",
+      "short": "Parking Area",
+      "category": "Access",
+      "x": 325,
+      "y": 523,
+      "w": 100,
+      "h": 50,
+      "node": "PARK",
+      "description": "Parking landmark identified on the institute's map. Confirm visitor parking and step-free spaces on arrival.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "labs",
+      "name": "Mechanical & Civil Laboratories",
+      "short": "Mechanical / Civil Labs",
+      "category": "Laboratory",
+      "x": 165,
+      "y": 402,
+      "w": 100,
+      "h": 50,
+      "node": "LAB",
+      "description": "Teaching laboratories identified on the college's official aerial map. Entry to laboratories may require authorization.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": true,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/",
+      "floors": []
+    },
+    {
+      "id": "admin",
+      "name": "Administrative Office",
+      "short": "Administration",
+      "category": "Office",
+      "x": 580,
+      "y": 397,
+      "w": 100,
+      "h": 50,
+      "node": "MAIN",
+      "description": "The institute's geotagged accessibility report documents human assistance at the administrative block. The photo GPS point is provided for outdoor map reference, not exact indoor positioning.",
+      "hours": "Confirm with campus staff",
+      "accessible": true,
+      "mapped": false,
+      "geo": [
+        17.710067,
+        83.16597
+      ],
+      "source": "https://vignaniit.edu.in/AllDocuments/Footer/ScreenReaderAccess-Geotagged.pdf",
+      "floors": []
+    },
+    {
+      "id": "library",
+      "name": "Central Library",
+      "short": "Central Library",
+      "category": "Library",
+      "x": 580,
+      "y": 397,
+      "w": 100,
+      "h": 50,
+      "node": "MAIN",
+      "description": "The institute's accessibility report documents reader assistance and wheelchair-accessible library seating. The geotagged photograph identifies the vicinity; floor and room details need confirmation.",
+      "hours": "Confirm with campus staff",
+      "accessible": true,
+      "mapped": false,
+      "geo": [
+        17.71033,
+        83.165941
+      ],
+      "source": "https://vignaniit.edu.in/AllDocuments/Footer/ScreenReaderAccess-Geotagged.pdf",
+      "floors": []
+    },
+    {
+      "id": "computer-lab",
+      "name": "Computer Laboratory",
+      "short": "Computer Lab",
+      "category": "Laboratory",
+      "x": 580,
+      "y": 397,
+      "w": 100,
+      "h": 50,
+      "node": "MAIN",
+      "description": "The institute's accessibility report documents an accessible computer workstation. Location is the report's photo geotag; exact lab and floor are not verified.",
+      "hours": "Confirm with campus staff",
+      "accessible": true,
+      "mapped": false,
+      "geo": [
+        17.710325,
+        83.166082
+      ],
+      "source": "https://vignaniit.edu.in/AllDocuments/Footer/ScreenReaderAccess-Geotagged.pdf",
+      "floors": []
+    },
+    {
+      "id": "washroom",
+      "name": "Accessible Washrooms",
+      "short": "Accessible Washrooms",
+      "category": "Amenity",
+      "x": 580,
+      "y": 397,
+      "w": 100,
+      "h": 50,
+      "node": "MAIN",
+      "description": "The institute's report documents specially designed accessible washrooms. The geotag is a photo location, not an exact restroom entrance.",
+      "hours": "Confirm with campus staff",
+      "accessible": true,
+      "mapped": false,
+      "geo": [
+        17.710002,
+        83.165458
+      ],
+      "source": "https://vignaniit.edu.in/AllDocuments/Footer/ScreenReaderAccess-Geotagged.pdf",
+      "floors": []
+    },
+    {
+      "id": "cafeteria",
+      "name": "Cafeteria Zone",
+      "short": "Cafeteria",
+      "category": "Amenity",
+      "x": 580,
+      "y": 397,
+      "w": 100,
+      "h": 50,
+      "node": "MAIN",
+      "description": "The college directional signage lists a cafeteria zone. Its precise map position and hours require campus confirmation.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": false,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/AllDocuments/Footer/ScreenReaderAccess-Geotagged.pdf",
+      "floors": []
+    },
+    {
+      "id": "exam",
+      "name": "Examination Section",
+      "short": "Exam Section",
+      "category": "Office",
+      "x": 580,
+      "y": 397,
+      "w": 100,
+      "h": 50,
+      "node": "MAIN",
+      "description": "The institute's public directional signage identifies the examination section. Confirm its room and floor with the administration.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": false,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/AllDocuments/Footer/ScreenReaderAccess-Geotagged.pdf",
+      "floors": []
+    },
+    {
+      "id": "seminar",
+      "name": "Seminar Halls",
+      "short": "Seminar Halls",
+      "category": "Facility",
+      "x": 580,
+      "y": 397,
+      "w": 100,
+      "h": 50,
+      "node": "MAIN",
+      "description": "The institute's public directional signage identifies seminar halls. Confirm hall assignment with campus staff.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": false,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/AllDocuments/Footer/ScreenReaderAccess-Geotagged.pdf",
+      "floors": []
+    },
+    {
+      "id": "pg",
+      "name": "PG Block",
+      "short": "PG Block",
+      "category": "Academic",
+      "x": 337,
+      "y": 352,
+      "w": 100,
+      "h": 50,
+      "node": "DHAR",
+      "description": "A PG Block is listed on the institute's campus directional signage. Precise aerial position, floors and classroom numbers remain unverified.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": false,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/AllDocuments/Footer/ScreenReaderAccess-Geotagged.pdf",
+      "floors": []
+    },
+    {
+      "id": "firstyear",
+      "name": "First-year B.Tech Classrooms",
+      "short": "First-year Classrooms",
+      "category": "Academic",
+      "x": 337,
+      "y": 352,
+      "w": 100,
+      "h": 50,
+      "node": "DHAR",
+      "description": "First-year B.Tech classrooms are listed on campus directional signage. Ask the help desk for the current section, classroom and floor.",
+      "hours": "Confirm with campus staff",
+      "accessible": false,
+      "mapped": false,
+      "geo": null,
+      "source": "https://vignaniit.edu.in/AllDocuments/Footer/ScreenReaderAccess-Geotagged.pdf",
+      "floors": []
+    }
+  ],
+  "nodes": {
+    "GATE": [
+      456,
+      590
+    ],
+    "PARK": [
+      325,
+      523
+    ],
+    "TEMPLE": [
+      95,
+      523
+    ],
+    "LAB": [
+      165,
+      403
+    ],
+    "GROUND": [
+      333,
+      406
+    ],
+    "DHAR": [
+      337,
+      352
+    ],
+    "G4": [
+      505,
+      518
+    ],
+    "MAIN": [
+      580,
+      397
+    ],
+    "HOSTEL": [
+      509,
+      350
+    ],
+    "SOLAR": [
+      661,
+      379
+    ],
+    "G2": [
+      686,
+      480
+    ],
+    "G3": [
+      795,
+      418
+    ],
+    "WEST": [
+      245,
+      499
+    ],
+    "CENTRE": [
+      457,
+      466
+    ],
+    "EAST": [
+      676,
+      446
+    ]
+  },
+  "edges": [
+    [
+      "GATE",
+      "PARK",
+      false,
+      "Entrance to parking"
+    ],
+    [
+      "GATE",
+      "G4",
+      false,
+      "Entrance to Ground 4"
+    ],
+    [
+      "PARK",
+      "WEST",
+      false,
+      "Parking-side connection"
+    ],
+    [
+      "WEST",
+      "TEMPLE",
+      false,
+      "Temple-side connection"
+    ],
+    [
+      "WEST",
+      "LAB",
+      false,
+      "Laboratory-side connection"
+    ],
+    [
+      "WEST",
+      "GROUND",
+      false,
+      "Ground-side connection"
+    ],
+    [
+      "GROUND",
+      "DHAR",
+      false,
+      "Dharithri-side connection"
+    ],
+    [
+      "GROUND",
+      "CENTRE",
+      false,
+      "Central campus connection"
+    ],
+    [
+      "G4",
+      "CENTRE",
+      false,
+      "Ground 4 connection"
+    ],
+    [
+      "CENTRE",
+      "MAIN",
+      false,
+      "Main block connection"
+    ],
+    [
+      "CENTRE",
+      "DHAR",
+      false,
+      "Academic-block connection"
+    ],
+    [
+      "MAIN",
+      "HOSTEL",
+      false,
+      "Hostel vicinity (public approach only)"
+    ],
+    [
+      "MAIN",
+      "EAST",
+      false,
+      "East-side connection"
+    ],
+    [
+      "EAST",
+      "G2",
+      false,
+      "Ground 2 connection"
+    ],
+    [
+      "EAST",
+      "SOLAR",
+      false,
+      "Solar park vicinity"
+    ],
+    [
+      "EAST",
+      "G3",
+      false,
+      "Ground 3 connection"
+    ],
+    [
+      "G4",
+      "G2",
+      false,
+      "Ground-side connection"
+    ]
+  ],
+  "closedEdges": [],
+  "verifiedStepFreeEdges": [],
+  "announcement": "Real campus landmarks from VIIT's official aerial map. Internal connections are indicative, not surveyed; confirm paths and accessibility on site."
+}

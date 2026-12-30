@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS viit_campus_state (
+  id INTEGER PRIMARY KEY CHECK(id = 1),
+  payload TEXT NOT NULL,
+  revised_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);

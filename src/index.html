@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#142c2b"><meta name="description" content="Find campus buildings, classrooms, facilities and accessible walking routes.">
+<title>Campus Compass 360 · Smart campus navigation</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#explore" aria-label="Campus Compass home"><span class="logo-mark"><svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true"><circle cx="20" cy="20" r="15" stroke="currentColor" stroke-width="1.4" fill="none" opacity=".55"/><path d="M26.5 9.5 23 23 9.5 26.5 17 17z" fill="currentColor"/><path d="m17 17 6 6" stroke="#16433a" stroke-width="2"/><path d="M20 2v4m0 28v4M2 20h4m28 0h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span><span><b>campus<span>compass</span></b><small>360° CAMPUS NAVIGATION</small></span></a>
+  <nav aria-label="Main navigation" class="main-nav">
+    <button class="nav active" data-view="explore"><span data-icon="compass"></span> Explore map</button>
+    <button class="nav" data-view="directory"><span data-icon="grid"></span> Directory</button>
+    <button class="nav" data-view="tour"><span data-icon="camera"></span> Photos &amp; 360°</button>
+    <button class="nav" data-view="help"><span data-icon="help"></span> Visitor guide</button>
+  </nav>
+  <div class="header-right"><span class="demo-label"><i></i> VIIT · Duvvada</span><button class="nav admin-nav" data-view="admin"><span data-icon="settings"></span><span>Admin</span></button></div>
+</header>
+<main id="main" tabindex="-1">
+  <div id="status" class="sr-only" aria-live="polite"></div>
+  <div id="explore" class="view">
+    <section class="intro">
+      <div><p class="eyebrow"><span class="intro-dot"></span> SMART CAMPUS WAYFINDING</p><h1>Find your way.<br class="mobile-break"> <em>Feel at home.</em></h1><p class="intro-copy">Explore the campus, discover facilities and get from anywhere to anywhere with confidence.</p></div>
+      <div class="intro-meta"><span class="meta-icon" data-icon="map"></span><div><strong id="campusName">VIIT · Duvvada, Visakhapatnam</strong><small>Vignan’s Institute of Information Technology</small></div></div>
+    </section>
+    <div class="notice" id="announcement"><span data-icon="info"></span><span id="announcementText">Actual VIIT landmark locations. Internal connections are indicative; confirm paths and accessibility with campus staff.</span><button class="icon-button" id="dismissNotice" aria-label="Dismiss notice" data-icon="close"></button></div>
+    <div class="workspace">
+      <aside class="sidebar" aria-label="Campus search and route planner">
+        <div class="side-top">
+          <div class="side-title"><span class="feature-icon" data-icon="search"></span><div><h2>Find a place</h2><p>Search buildings, rooms and more.</p></div></div>
+          <div class="search-wrap"><span data-icon="search"></span><input id="search" type="search" placeholder="Search e.g. CSE 101" autocomplete="off" aria-label="Search campus locations"><button class="clear-search icon-button" id="clearSearch" aria-label="Clear search" data-icon="close" hidden></button></div>
+          <div class="result-area" id="searchResults" hidden></div>
+          <div class="filters" id="filters" aria-label="Filter map categories"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="route-panel">
+          <div class="side-title"><span class="feature-icon route-icon" data-icon="route"></span><div><h2>Plan your route</h2><p>Choose a start and destination.</p></div></div>
+          <div class="route-inputs">
+            <label><span class="point-start"></span><div><small>STARTING POINT</small><select id="start" aria-label="Starting point"></select></div></label>
+            <div class="dotted-line"></div>
+            <button id="swap" class="swap icon-button" aria-label="Swap start and destination" data-icon="swap"></button>
+            <label><span class="point-dest" data-icon="pin"></span><div><small>DESTINATION</small><select id="destination" aria-label="Destination"></select></div></label>
+          </div>
+          <label class="access-switch"><span class="access-symbol" data-icon="access"></span><span><b>Verified step-free route</b><small>Use only administrator-verified paths</small></span><input type="checkbox" id="accessible" role="switch"><span class="switch-ui"></span></label>
+          <button class="primary full" id="findRoute"><span data-icon="navigation"></span> Get directions</button>
+          <div class="route-output" id="routeOutput" aria-live="polite" hidden></div>
+          <div class="route-note"><span data-icon="info"></span> Internal connections are indicative, not surveyed walking routes.</div><a class="google-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vignan%27s%20Institute%20of%20Information%20Technology%2C%20Duvvada&amp;destination_place_id=ChIJh4CLQstoOToRZWqDQ4wZPqo" target="_blank" rel="noopener"><span data-icon="navigation"></span> Google Maps directions to VIIT</a>
+        </div>
+        <div class="side-footer"><span data-icon="offline"></span><span id="networkText">Offline-ready after first visit</span></div>
+      </aside>
+      <section class="map-card" aria-label="Interactive campus map">
+        <div class="map-header"><div><h2>Campus map <span class="count-badge" id="locationCount"></span></h2><p>Actual VIIT aerial landmarks · Select a marker to explore.</p></div><div class="map-tools"><button id="aerialMode" class="secondary compact" aria-pressed="true">Aerial</button><button id="googleMode" class="secondary compact" aria-pressed="false">Google map</button><button class="secondary compact tour-launch" data-view="tour" data-tour-mode="pano"><span data-icon="camera"></span> 360° tour</button><button id="resetMap" class="secondary compact" title="Reset map view"><span data-icon="maximize"></span><span class="desktop-label">Reset view</span></button><button id="mapInstructions" class="icon-button outline" aria-label="Map instructions" data-icon="help"></button></div></div>
+        <div class="map-stage" id="mapStage"><canvas id="campusMap" aria-label="Schematic campus map. Accessible alternative: use the directory, search or route planner." tabindex="0"></canvas>
+          <div class="map-top-left"><span class="map-tag"><span data-icon="layers"></span> Official VIIT aerial view</span></div>
+          <div class="aerial-credit"><a href="https://vignaniit.edu.in/" target="_blank" rel="noopener">Aerial image & landmarks: VIIT</a></div>
+          <div class="zoom-controls"><button id="zoomIn" aria-label="Zoom in" data-icon="plus"></button><button id="zoomOut" aria-label="Zoom out" data-icon="minus"></button><button id="centerMap" aria-label="Fit map" data-icon="locate"></button></div>
+          <div class="map-bottom-left"><span class="map-scale">Oblique aerial view · not to scale</span><span class="map-legend"><i class="legend-academic"></i> Academic <i class="legend-service"></i> Facilities <i class="legend-path"></i> Path</span></div>
+          <div id="mapToast" class="map-toast" hidden></div>
+        </div>
+        <div id="googleMapPane" class="google-map-pane" hidden><iframe id="googleMapFrame" title="Google Maps · VIIT Duvvada" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="map-google-footer"><span>Verified campus pin: 17.710137, 83.1656745</span><a class="primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=Vignan%27s%20Institute%20of%20Information%20Technology%2C%20Duvvada&amp;destination_place_id=ChIJh4CLQstoOToRZWqDQ4wZPqo" target="_blank" rel="noopener"><span data-icon="navigation"></span> Directions to VIIT</a></div></div><div class="map-foot"><span>Official VIIT landmarks · indicative connections</span><span>Pan · Zoom · Select a marker</span></div>
+      </section>
+    </div>
+    <section class="selected-panel" id="selectedPanel" hidden aria-label="Selected location"></section>
+    <section class="tour-banner"><div><p class="eyebrow">VIIT THROUGH THE LENS</p><h2>See the real campus before you arrive.</h2><p>Explore official photographs and open the interactive 360° panorama viewer.</p></div><button class="primary" data-view="tour"><span data-icon="camera"></span> Explore campus photos</button></section>
+    <section class="popular-section"><div class="section-head"><div><p class="eyebrow">DISCOVER THE CAMPUS</p><h2>Popular destinations</h2></div><button class="secondary" data-view="directory">View full directory <span data-icon="grid"></span></button></div><div id="popular" class="popular-grid"></div></section>
+  </div>
+  <div id="directory" class="view" hidden>
+    <section class="intro"><div><p class="eyebrow"><span class="intro-dot"></span> CAMPUS DIRECTORY</p><h1>Every place, <em>one directory.</em></h1><p class="intro-copy">Find academic blocks, laboratories, offices, classrooms and everyday services.</p></div></section>
+    <section class="directory-shell"><div class="directory-toolbar"><div class="search-wrap wide"><span data-icon="search"></span><input type="search" id="directorySearch" placeholder="Search locations, room names or numbers" aria-label="Search directory"></div><select id="dirCategory" aria-label="Filter directory by category"><option value="All">All categories</option></select><label class="simple-check"><input id="dirAccessible" type="checkbox"> Step-free only</label></div><div class="dir-meta" id="dirMeta"></div><div id="directoryList" class="directory-grid"></div></section>
+  </div>
+  <div id="tour" class="view" hidden>
+    <section class="intro"><div><p class="eyebrow"><span class="intro-dot"></span> VIIT · VIRTUAL CAMPUS EXPLORER</p><h1>Look around. <em>Discover VIIT.</em></h1><p class="intro-copy">Real photographs from Vignan’s Institute of Information Technology, Duvvada, Visakhapatnam.</p></div><button class="secondary" data-view="explore"><span data-icon="map"></span> Back to campus map</button></section>
+    <div class="tour-tabs" aria-label="Tour mode"><button class="secondary" id="photoMode" aria-pressed="true"><span data-icon="camera"></span> Campus photo tour</button><button class="secondary" id="panoMode" aria-pressed="false"><span data-icon="compass"></span> Interactive 360° viewer</button><a href="https://vignaniit.edu.in/" target="_blank" rel="noopener" class="tour-source">Official VIIT source ↗</a></div>
+    <p class="notice" id="tourLocationNotice" hidden></p>
+    <section id="tourPhotos" aria-label="Campus photos">
+      <div class="tour-hero">
+        <div id="tourPhotoStage" class="tour-stage" tabindex="0" aria-label="Campus photo tour. Swipe or use left and right arrow keys to change photos.">
+          <img id="tourHeroImage" alt="VIIT campus photo" draggable="false"><div class="photo-fallback">Photo unavailable on this connection. Open the original using the source link.</div>
+          <div class="tour-stage-top"><span class="tour-glass">OFFICIAL CAMPUS PHOTOGRAPH</span><button id="tourFullscreen" class="tour-glass" aria-label="Toggle full screen"><span data-icon="maximize"></span> Fullscreen</button></div>
+          <button id="tourPrev" class="tour-arrow prev" aria-label="Previous photo">‹</button><button id="tourNext" class="tour-arrow next" aria-label="Next photo">›</button>
+          <div class="tour-stage-caption"><span id="tourPhotoType"></span><h2 id="tourPhotoName"></h2><div class="tour-stage-meta"><span id="tourPhotoCount"></span><span>Swipe or use arrow keys</span></div></div>
+        </div>
+        <div class="tour-photo-actions"><div class="tour-progress"><i id="tourProgress"></i></div><div class="tour-action-row"><button id="tourPlay" class="secondary" aria-pressed="false">Play tour</button><button id="tourMapLocation" class="primary" data-select="gate"><span data-icon="pin"></span> Locate on map</button><a id="tourPhotoLink" class="secondary" target="_blank" rel="noopener">Open original photo ↗</a></div></div>
+      </div>
+      <div class="section-head tour-gallery-head"><div><p class="eyebrow">EXPLORE BY LANDMARK</p><h2>Campus photo gallery</h2><p>Photographs from VIIT’s published campus explorer. These are separate viewpoints, not a stitched 360° panorama.</p></div></div>
+      <div id="tourGallery" class="tour-gallery" aria-label="Campus photo gallery"></div>
+    </section>
+    <section id="tourPano" hidden aria-label="360 degree panorama viewer">
+      <div class="orbit-shell">
+        <div class="pano-head"><div><p class="eyebrow">360° VIRTUAL PHOTO GALLERY</p><h2>Look around the VIIT photo gallery.</h2><p>Rotate through real campus photographs in a virtual gallery. The photos are separate views, not a continuous campus photo sphere.</p></div><button class="primary" id="orbitToSphere"><span data-icon="compass"></span> Open photo sphere viewer</button></div>
+        <div class="orbit-stage" id="orbitStage" tabindex="0" aria-label="Rotatable virtual gallery of real campus photographs. Drag horizontally or use arrow keys."><div class="orbit-scene" id="orbitScene"></div><div class="orbit-top"><span class="tour-glass" id="orbitHeading">0° · PHOTO GALLERY</span><button class="tour-glass" id="orbitFull"><span data-icon="maximize"></span> Fullscreen</button></div><button id="orbitPrev" class="tour-arrow prev" aria-label="Rotate left">‹</button><button id="orbitNext" class="tour-arrow next" aria-label="Rotate right">›</button><div class="orbit-caption"><h3 id="orbitName">Main Entrance</h3><p>Drag to rotate through 360°</p></div></div>
+        <div class="orbit-tools"><button class="secondary" id="orbitReset">Reset view</button><button class="secondary" id="orbitPlay" aria-pressed="false">Auto rotate</button><button class="primary" id="orbitMap" data-select="gate">Locate on map</button></div>
+      </div>
+      <div class="pano-shell" id="sphereShell" hidden><div class="pano-head"><div><p class="eyebrow">IMMERSIVE PANORAMA EXPLORER</p><h2 id="panoTitle">360° viewer demonstration</h2><p>Drag to look around in all directions. Use a 2:1 equirectangular photo from a 360° camera.</p></div><label class="primary pano-upload"><span data-icon="plus"></span> Load 360° photo<input id="panoUpload" type="file" accept="image/jpeg,image/png,image/webp" aria-label="Choose a local equirectangular 360 degree panorama"></label></div>
+      <div class="pano-stage" id="panoStage"><canvas id="panoCanvas" tabindex="0" aria-label="Interactive 360 degree photo sphere. Use arrow keys to look around, plus or minus to zoom."></canvas><span class="pano-angle" id="panoHeading">0°</span><button class="tour-glass pano-full" id="panoFull"><span data-icon="maximize"></span> Fullscreen</button><span class="pano-hint">DRAG TO LOOK AROUND · SCROLL TO ZOOM</span></div>
+      <div class="pano-toolbar"><div class="pano-control-group"><button class="secondary" id="panoLeft" aria-label="Look left">←</button><button class="secondary" id="panoRight" aria-label="Look right">→</button><button class="secondary" id="panoUp" aria-label="Look up">↑</button><button class="secondary" id="panoDown" aria-label="Look down">↓</button></div><div class="pano-control-group"><button class="secondary" id="panoIn" aria-label="Zoom in">+</button><button class="secondary" id="panoOut" aria-label="Zoom out">−</button><button class="secondary" id="panoReset">Reset</button><button class="secondary" id="panoRotate" aria-pressed="false">Auto rotate</button><button class="secondary" id="panoSample">Test scene</button><button class="secondary" id="panoClose">Return to photo gallery</button></div></div>
+      <p id="panoStatus" class="pano-status" role="status">No verified campus photo sphere is currently published. The calibration scene demonstrates the functioning viewer; load an authorized campus panorama to explore it.</p></div>
+      <div class="tour-info"><article><span class="feature-icon" data-icon="camera"></span><h3>Capture the real campus in 360°</h3><p>Use a 360° camera to capture a public area. Export a 2:1 JPG or PNG panorama. Load it here to view it locally; files remain on your device.</p></article><article><span class="feature-icon" data-icon="map"></span><h3>Explore available Google imagery</h3><p>Street View coverage varies by location. Google Maps does not guarantee a 360° scene at the campus pin.</p><a class="secondary" href="https://www.google.com/maps/@?api=1&amp;map_action=pano&amp;viewpoint=17.710137%2C83.1656745" target="_blank" rel="noopener">Check Google Street View ↗</a></article></div>
+    </section>
+    <div class="tour-info"><article><span class="feature-icon" data-icon="camera"></span><h3>Campus video tour</h3><p>Visit Vignan Vizag Studio’s campus video on YouTube. This is a conventional video, not a verified interactive 360° recording.</p><a href="https://www.youtube.com/watch?v=GhC81kNaXfI" class="secondary" target="_blank" rel="noopener">Watch campus tour ↗</a></article><article><span class="feature-icon" data-icon="info"></span><h3>Planning an in-person visit?</h3><p>Photographs and the official aerial map help you recognize landmarks. Confirm indoor routes, accessibility and current access with campus staff.</p><button class="secondary" data-view="help">Visitor guide</button></article></div>
+  </div>
+  <div id="help" class="view" hidden>
+    <section class="intro"><div><p class="eyebrow"><span class="intro-dot"></span> VISITOR GUIDE</p><h1>Arrive with <em>confidence.</em></h1><p class="intro-copy">A simple way to get oriented, whether it’s your first visit or your hundredth.</p></div></section>
+    <div class="guide-grid">
+      <article class="guide-card"><span class="feature-icon" data-icon="search"></span><h2>Find any campus location</h2><p>Search a building, classroom number, laboratory or facility. Select any result to view its info, nearby places and floor plan.</p><button class="primary" data-view="explore">Explore the map</button></article>
+      <article class="guide-card"><span class="feature-icon" data-icon="route"></span><h2>Choose your starting point</h2><p>Pick a known landmark such as the Main Gate. You can also scan a Campus Compass QR code using your phone camera and set that location as your starting point.</p></article>
+      <article class="guide-card"><span class="feature-icon" data-icon="access"></span><h2>Navigate accessibly</h2><p>Turn on Verified step-free route to avoid mapped stairs and inaccessible entrances. Check the room's accessibility status. Confirm ramps, lifts and surfaces with campus staff.</p></article>
+      <article class="guide-card"><span class="feature-icon" data-icon="layers"></span><h2>Explore buildings floor by floor</h2><p>When campus staff add verified room and floor data, select a floor and classroom to view schematic indoor guidance. Unverified room numbers and layouts are intentionally omitted.</p></article>
+      <article class="guide-card"><span class="feature-icon" data-icon="offline"></span><h2>No GPS? No problem.</h2><p>Use the manual start selector and clear turn-by-turn instructions. Once the app has loaded online, cached map data and routing work offline on supported browsers. Print directions before heading out.</p></article>
+      <article class="guide-card"><span class="feature-icon" data-icon="info"></span><h2>Know the map’s boundaries</h2><p>The aerial map and landmark labels are based on VIIT’s published campus explorer. Internal path connections are only illustrative until surveyed. Actual road directions open in Google Maps; indoor floors and rooms must be verified by campus administrators. Restricted interiors are omitted.</p></article>
+    <article class="guide-card"><span class="feature-icon" data-icon="map"></span><h2>Campus source information</h2><p><a href="https://vignaniit.edu.in/" target="_blank" rel="noopener">VIIT official campus explorer</a> · <a href="https://vignaniit.edu.in/AllDocuments/Footer/ScreenReaderAccess-Geotagged.pdf" target="_blank" rel="noopener">Accessibility and geotagged facility report</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Vignan%27s%20Institute%20of%20Information%20Technology%20Duvvada&amp;query_place_id=ChIJh4CLQstoOToRZWqDQ4wZPqo" target="_blank" rel="noopener">Google Maps listing</a>.</p></article></div>
+  </div>
+  <div id="admin" class="view" hidden>
+    <section class="intro"><div><p class="eyebrow"><span class="intro-dot"></span> CAMPUS MANAGEMENT</p><h1>Keep your map <em>up to date.</em></h1><p class="intro-copy">Manage public locations, rooms, floor information, route closures and visitor notices.</p></div><button class="primary" id="addLocation"><span data-icon="plus"></span> Add location</button></section>
+    <div class="admin-warning" id="adminStatus"></div>
+    <div class="admin-stats" id="adminStats"></div>
+    <div class="admin-grid"><section class="admin-card"><div class="section-head"><div><h2>Campus locations</h2><p>Add, edit or remove public places.</p></div><button class="secondary" id="exportMap"><span data-icon="download"></span> Export map</button></div><div class="table-wrap"><table><thead><tr><th>Location</th><th>Category</th><th>Floors</th><th>Step-free</th><th>Actions</th></tr></thead><tbody id="adminTable"></tbody></table></div></section>
+    <section class="admin-card"><h2>Path management</h2><p>Close indicative connections temporarily. Confirm a step-free connection only after inspecting the actual path; the planner uses confirmed connections.</p><div id="edgeList" class="edge-list"></div><button class="primary full" id="saveClosures">Save path changes</button></section></div>
+    <section class="admin-card settings-card"><h2>Campus identity & visitor notice</h2><label>Campus display name<input id="campusNameEdit" maxlength="90"></label><label>Visitor notice<textarea id="announcementEdit" maxlength="250" rows="3"></textarea></label><div class="settings-actions"><button class="primary" id="saveSettings">Save campus settings</button><button class="danger outline-danger" id="resetData">Restore official VIIT seed</button></div></section>
+  </div>
+</main>
+<footer><div class="footer-brand"><span data-icon="compass"></span> Campus Compass 360</div><span>VIIT campus explorer · No live location tracking</span><button data-view="help" class="text-button">Accessibility & help</button></footer>
+<dialog id="detailDialog"><div class="dialog-content" id="dialogContent"></div></dialog>
+<dialog id="editDialog"><form id="locationForm" class="dialog-content"><div class="dialog-head"><div><p class="eyebrow">LOCATION MANAGEMENT</p><h2 id="editTitle">Add campus location</h2></div><button type="button" class="icon-button" id="closeEditor" aria-label="Close editor" data-icon="close"></button></div><div id="editError" role="alert"></div><div class="form-grid">
+<label>Location name<input name="name" required maxlength="100" placeholder="e.g. Civil Engineering Block"></label>
+<label>Map label<input name="short" required maxlength="40" placeholder="e.g. Civil Block"></label>
+<label>Category<select name="category"></select></label>
+<label>Path connection<select name="node"></select></label><label>Map visibility<select name="mapped"><option value="true">Show on aerial map</option><option value="false">Directory only · location unverified</option></select></label><label>GPS latitude, longitude (optional)<input name="geo" placeholder="17.710137, 83.1656745"></label>
+<label>Map X position (40–960)<input name="x" type="number" min="40" max="960" required></label>
+<label>Map Y position (35–665)<input name="y" type="number" min="35" max="665" required></label>
+<label>Building width<input name="w" type="number" min="52" max="260" required></label>
+<label>Building height<input name="h" type="number" min="35" max="135" required></label>
+<label class="span2">Opening hours / availability<input name="hours" required maxlength="120" placeholder="Confirm with campus"></label>
+<label class="span2">Public information<textarea name="description" maxlength="700" required rows="3"></textarea></label>
+<label class="simple-check span2"><input type="checkbox" name="accessible"> Accessibility facility or entrance confirmed</label>
+</div><div class="edit-map-preview"><canvas id="editMap" aria-label="Click to set location position"></canvas><span>Click a point on the aerial preview to position a verified landmark. Path connection is chosen separately.</span></div><div class="room-editor-header"><div><h3>Floors & classrooms</h3><p>Optional. Use public rooms only.</p></div><button type="button" id="addFloor" class="secondary"><span data-icon="plus"></span> Add floor</button></div><div id="floorEditor"></div><div class="dialog-actions"><button type="button" id="cancelEditor" class="secondary">Cancel</button><button type="submit" class="primary">Save location</button></div></form></dialog>
+<script src="/qr.js"></script><script src="/tour.js" defer></script><script src="/app.js" defer></script>
+</body>
+</html>

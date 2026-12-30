@@ -1,0 +1,10 @@
+{
+  "name": "campus-compass-360",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "npm run build && node scripts/test.mjs && npm run validate"
+  }
+}
